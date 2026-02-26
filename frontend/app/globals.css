@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* Force light color scheme - disable dark mode globally */
+html {
+  color-scheme: light only;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Force readable text color in ALL form elements - prevent dark mode interference */
+input,
+textarea,
+select {
+  color: #111827 !important; /* Tailwind text-gray-900 */
+  background-color: #ffffff !important;
+  caret-color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+/* Exception for dark-themed inputs (e.g., login form) */
+input.dark-input,
+textarea.dark-input,
+select.dark-input {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  caret-color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+input.dark-input::placeholder,
+textarea.dark-input::placeholder {
+  color: #9ca3af !important;
+  -webkit-text-fill-color: #9ca3af !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af !important; /* Tailwind text-gray-400 */
+  -webkit-text-fill-color: #9ca3af !important;
+}
+
+/* Override autofill styling that browsers apply */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #111827 !important;
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  background-color: #ffffff !important;
+}
+
+/* Autofill styling for dark-themed inputs */
+input.dark-input:-webkit-autofill,
+input.dark-input:-webkit-autofill:hover,
+input.dark-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.1) inset !important;
+  box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.1) inset !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
